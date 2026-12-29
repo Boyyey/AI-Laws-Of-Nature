@@ -1,0 +1,51 @@
+{
+  "system_name": "measles_7_cities_1948_1987",
+  "state_names": [
+    "I_t",
+    "I_t-1",
+    "I_t-2",
+    "sin(wk)",
+    "cos(wk)"
+  ],
+  "config": {
+    "source": "Bolker EEID ewcitmeas.dat \u2014 7 English cities weekly measles 1948-1987",
+    "populations": {
+      "London": 8171000.0,
+      "Bristol": 436000.0,
+      "Liverpool": 747500.0,
+      "Manchester": 661000.0,
+      "Newcastle": 269400.0,
+      "Birmingham": 1105000.0,
+      "Sheffield": 494000.0
+    },
+    "validation": "last 30% per city"
+  },
+  "discovered_equations": {
+    "London": "0.671102*x0 + 0.268335*x1 - 0.239218*x0*x3 - 0.209985*x0*x4 + 0.19231*x2*x3 + 0.241183*x2*x4 + 0.085913*exp(x0) - 0.0644091*exp(x2)",
+    "Bristol": "0.62728*x0 + 0.378095*x1 + 0.188253*x0*x0 - 0.125778*x0*x2 - 0.100832*x1*x4 + 0.127061*x2*x4 - 0.0369443*exp(x0)",
+    "Liverpool": "0.762119*x0 + 0.342284*x1 - 0.0916805*x2 + 0.20359*x0*x0 - 0.196843*x0*x1 + 0.142481*x1*x1 - 0.10891*x2*x2 - 0.0645943*exp(x0) + 0.0345143*exp(x2)",
+    "Manchester": "0.597683*x0 + 0.406121*x1 + 0.0815638*x0*x0 + 0.0920542*x1*x1 - 0.119326*x1*x2 - 0.0329629*exp(x2)",
+    "Newcastle": "0.520372*x0 + 0.584419*x1 + 0.23575*x0*x0 - 0.199235*x0*x1 - 0.104063*x0*x2 + 0.221855*x1*x1 - 0.117614*exp(x1)",
+    "Birmingham": "0.773811*x0 + 0.227696*x1 + 0.161642*x0*x0 - 0.127939*x1*x2 - 0.11164*x1*x3 + 0.131496*x2*x3 - 0.0259621*exp(x0)",
+    "Sheffield": "0.673927*x0 + 0.398321*x1 + 0.243202*x0*x0 - 0.20195*x0*x1 - 0.0967981*x0*x3 + 0.177748*x1*x1 - 0.12983*x1*x2 + 0.114801*x2*x3 - 0.0252814*exp(x0) - 0.0486277*exp(x2)"
+  },
+  "ground_truth_equations": [
+    "Earn et al. 2001: city size -> birth rate -> susceptible recruitment -> periodic vs chaotic regimes"
+  ],
+  "held_out_rmse": null,
+  "held_out_r2": 0.6806437525863663,
+  "structural_precision": 0.0,
+  "structural_recall": 0.0,
+  "structural_f1": 0.0,
+  "term_details": {},
+  "coefficient_summary": {},
+  "gp_expressions": [],
+  "map_equations": [],
+  "map_one_step_r2": null,
+  "experiment_proposals": [],
+  "notes": [
+    "Comparative law discovery: same pathogen/reporting, 30x population gradient.",
+    "Per-city held-out R2: London=0.885, Bristol=0.666, Liverpool=0.681, Manchester=0.602, Newcastle=0.418, Birmingham=0.772, Sheffield=0.741",
+    "corr(log10 pop, R2)=0.808 \u2014 near zero would mean city size does NOT modulate short-term predictability (one-step); regime differences may live in longer-horizon dynamics instead."
+  ]
+}

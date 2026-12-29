@@ -1,0 +1,113 @@
+{
+  "system_name": "lotka_volterra",
+  "state_names": [
+    "prey",
+    "predator"
+  ],
+  "config": {
+    "system": "lotka_volterra",
+    "n_trajectories": 4,
+    "n_holdout": 1,
+    "t_span": [
+      0.0,
+      20.0
+    ],
+    "n_points": 400,
+    "noise_sigma": 0.01,
+    "seed": 0,
+    "derivative_method": "savgol",
+    "savgol_window": 11,
+    "savgol_polyorder": 3,
+    "nn_hidden": 64,
+    "nn_epochs": 2000,
+    "library_degree": 2,
+    "include_trig": false,
+    "include_exp": false,
+    "sindy_alpha": 0.05,
+    "sindy_threshold": 0.1,
+    "gp_population": 120,
+    "gp_generations": 30,
+    "gp_complexity_penalty": 0.0001,
+    "n_bootstrap": 10,
+    "run_experiment_design": true,
+    "experiment_candidates": 100,
+    "output_dir": "experiments/results",
+    "run_gp": true,
+    "run_bootstrap": true
+  },
+  "discovered_equations": [
+    "1.49921*x0 - 0.799754*x0*x1",
+    "-1.19864*x1 + 0.599536*x0*x1"
+  ],
+  "ground_truth_equations": [
+    "dx/dt = 1.5*x - 0.8*x*y",
+    "dy/dt = 0.6*x*y - 1.2*y"
+  ],
+  "held_out_rmse": 0.029690220106577632,
+  "held_out_r2": 0.9995638857828055,
+  "structural_precision": 1.0,
+  "structural_recall": 1.0,
+  "structural_f1": 1.0,
+  "term_details": {
+    "prey": {
+      "found": [
+        "x0",
+        "x0*x1"
+      ],
+      "expected": [
+        "x0",
+        "x0*x1"
+      ],
+      "missing": [],
+      "spurious": []
+    },
+    "predator": {
+      "found": [
+        "x0*x1",
+        "x1"
+      ],
+      "expected": [
+        "x0*x1",
+        "x1"
+      ],
+      "missing": [],
+      "spurious": []
+    }
+  },
+  "coefficient_summary": {
+    "prey::x0": {
+      "mean": 1.4997751072064094,
+      "std": 0.0013829240161218597,
+      "min": 1.497213238163326,
+      "max": 1.5022585155907233,
+      "n": 10
+    },
+    "prey::x0*x1": {
+      "mean": -0.7998108594493865,
+      "std": 0.000656210424045607,
+      "min": -0.8010837193937291,
+      "max": -0.798646406734102,
+      "n": 10
+    },
+    "predator::x1": {
+      "mean": -1.1987463525328088,
+      "std": 0.0011385304539662897,
+      "min": -1.200734277669159,
+      "max": -1.1972587617826707,
+      "n": 10
+    },
+    "predator::x0*x1": {
+      "mean": 0.5994657261315223,
+      "std": 0.000648362402128835,
+      "min": 0.5983444398001404,
+      "max": 0.6004556865961239,
+      "n": 10
+    }
+  },
+  "gp_expressions": [
+    "((-0.7998*(x0*x1))+(1.499*x0))",
+    "((0.5995*((1*x0)*x1))+(-1.199*x1))"
+  ],
+  "experiment_proposals": [],
+  "notes": []
+}

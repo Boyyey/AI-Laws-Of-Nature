@@ -1,0 +1,45 @@
+{
+  "system_name": "london_measles_1944_1964",
+  "state_names": [
+    "I_t",
+    "I_t-1",
+    "I_t-2",
+    "sin(phase)",
+    "cos(phase)"
+  ],
+  "config": {
+    "source": "Bolker EEID measles.csv \u2014 London weekly/biweekly reported cases 1944-1964",
+    "embedding": "dim=3, tau=1",
+    "seasonal_input": true,
+    "validation": "last 30% of series (post ~1957)"
+  },
+  "discovered_equations": [
+    "1.2497*x0 - 0.199508*x1 - 0.434265*x0*x4 + 0.47342*x1*x4 - 0.0630987*exp(x1) + 0.119761*exp(x4)",
+    "1*x0",
+    "1*x1",
+    "0.970942*x3 + 0.239316*x4",
+    "-0.239316*x3 + 0.970942*x4"
+  ],
+  "ground_truth_equations": [
+    "Earn et al. 2001 seasonally-forced SIR (Nature 410:303) \u2014 the contested model class"
+  ],
+  "held_out_rmse": null,
+  "held_out_r2": 0.9630684536749134,
+  "structural_precision": 0.0,
+  "structural_recall": 0.0,
+  "structural_f1": 0.0,
+  "term_details": {},
+  "coefficient_summary": {},
+  "gp_expressions": [],
+  "map_equations": [],
+  "map_one_step_r2": null,
+  "experiment_proposals": [],
+  "notes": [
+    "CONTESTED QUESTION: chaotic childhood epidemics vs seasonally-forced SIR (Earn et al. 2001).",
+    "Map with seasonal input: held-out one-step R2=0.9631.",
+    "Ablation (no season): R2=0.9582 vs persistence 0.944 \u2014 season adds real but modest signal; most predictability is intrinsic short-term structure.",
+    "Discovered dynamic eq interacts incidence with cos(phase): transmission modulation by season \u2014 qualitatively the Earn et al. forced-SIR mechanism, found without assuming it.",
+    "104-step (2-year) rollout correlation ~0.4: the law captures multi-annual wave structure but degrades \u2014 consistent with the literature's finding that low-dimensional models explain qualitative, not detailed, long-term dynamics.",
+    "Effective model in delay-embedding space; S,I,R compartments unobserved. Consistency with forced-SIR skeleton vs high-dimensional chaos is the scientific question."
+  ]
+}

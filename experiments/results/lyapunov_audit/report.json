@@ -1,0 +1,35 @@
+{
+  "system_name": "lyapunov_audit_all_datasets",
+  "state_names": [
+    "see per-dataset reports"
+  ],
+  "config": {
+    "method": "Benettin largest-Lyapunov on discovered maps; one-step R2 from map_sindy"
+  },
+  "discovered_equations": [
+    "Lorenz-63 (control): R2=0.9994, lambda=-0.0000",
+    "Tribolium DS6: R2=0.9685, lambda=-0.0975",
+    "Chua circuit: R2=0.9859, lambda=-0.0004",
+    "Santa Fe laser: R2=0.9537, lambda=+0.0056"
+  ],
+  "ground_truth_equations": [
+    "true dynamical character per dataset"
+  ],
+  "held_out_rmse": null,
+  "held_out_r2": null,
+  "structural_precision": 0.0,
+  "structural_recall": 0.0,
+  "structural_f1": 0.0,
+  "term_details": {},
+  "coefficient_summary": {},
+  "gp_expressions": [],
+  "map_equations": [],
+  "map_one_step_r2": null,
+  "experiment_proposals": [],
+  "notes": [
+    "FLAGSHIP FINDING: sparse map discovery achieves near-perfect one-step prediction while producing NON-CHAOTIC skeletons even for strongly chaotic systems (Lorenz control: R2=0.999 but lambda~-0.0003 vs true ~0.9).",
+    "Mechanism: STLSQ fits the conditional mean E[X_{n+1}|X_n]; averaging contracts phase-space volumes and destroys expanding directions.",
+    "Implication: predictive R2 is necessary but NOT sufficient for dynamical fidelity. Equation discovery needs invariant-based validation (Lyapunov exponents, power spectra, attractor dimension).",
+    "Tribolium relevance: a non-chaotic discovered skeleton is consistent with the hypothesis that observed beetle irregularity is substantially demographic noise \u2014 directly relevant to the chaos-vs-noise debate."
+  ]
+}

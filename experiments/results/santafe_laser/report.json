@@ -1,0 +1,44 @@
+{
+  "system_name": "santafe_laser_delay_embedding",
+  "state_names": [
+    "z0",
+    "z1",
+    "z2"
+  ],
+  "config": {
+    "embedding_dim": 3,
+    "tau": 4,
+    "degree": 2,
+    "source": "Santa Fe Laser time series (real experimental data)"
+  },
+  "discovered_equations": [
+    "0.839363*x0 + 0.0802509*x1 - 0.867183*x2 + 0.748658*x0*x1 - 0.65775*x1*x2 + 0.0518692*x2*x2",
+    "-0.916706*x0 + 0.911049*x2 - 0.812531*x0*x1 + 0.797803*x1*x2",
+    "0.954198*x0 - 0.0680215*x1 - 0.91904*x2 + 0.869708*x0*x1 + 0.0215965*x1*x1 - 0.878347*x1*x2 - 0.0281356*x2*x2"
+  ],
+  "ground_truth_equations": [
+    "UNKNOWN \u2014 real physical system; delay-embedded effective model only"
+  ],
+  "held_out_rmse": 0.8567647159611599,
+  "held_out_r2": -0.3500107156716541,
+  "structural_precision": 0.0,
+  "structural_recall": 0.0,
+  "structural_f1": 0.0,
+  "term_details": {},
+  "coefficient_summary": {},
+  "gp_expressions": [],
+  "map_equations": [
+    "0.137426*x0 - 1.17182*x1 - 0.484022*x2 - 0.441136*x0*x0 - 0.877815*x0*x1 - 0.261716*x0*x2 + 0.0824158*x1*x1",
+    "0.779445*x0 + 1.05351*x1 - 0.342069*x2 + 0.906367*x0*x1 - 0.330127*x0*x2 - 0.0939967*x1*x2 - 0.0402077*x2*x2",
+    "-0.333084*x0 + 1.06004*x1 + 0.780958*x2 - 0.0416036*x0*x0 - 0.0851697*x0*x1 - 0.331284*x0*x2 + 0.910554*x1*x2"
+  ],
+  "map_one_step_r2": 0.9536675703285331,
+  "experiment_proposals": [],
+  "notes": [
+    "Real far-infrared laser intensity (U. Huebner, PTB Braunschweig; N.B. Abraham & C.O. Weiss). Chaotic regime, SNR ~300.",
+    "State reconstructed by Taken delay embedding \u2014 coordinates are a nonlinear reparametrization, so results are EFFECTIVE models, not the microscopic laser equations (Maxwell-Bloch type).",
+    "ODE discovery (smooth flow): held-out R2=-0.350 \u2014 poor; sampled chaotic data is better modeled as a map.",
+    "MAP discovery: tau=2, one-step test R2=0.9537; rollout predictable for ~3 steps (chaos horizon).",
+    "Competing effective models at other embedding dims/delays/libraries are expected to fit comparably \u2014 honest ambiguity."
+  ]
+}

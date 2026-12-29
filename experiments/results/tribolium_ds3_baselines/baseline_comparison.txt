@@ -1,0 +1,12 @@
+DS3 LOTO: sparse vs dense vs persistence (log-space one-step R2)
+
+cpa=None: sparse=-5.1016 dense=-145.3296 persist=-1.8545
+cpa=0.0: sparse=0.5758 dense=-141.2207 persist=-2.5329
+cpa=0.05: sparse=0.8181 dense=-24.5612 persist=-2.3419
+cpa=0.1: sparse=0.8577 dense=-19.2153 persist=-2.3540
+cpa=0.25: sparse=0.9145 dense=-11.6717 persist=-2.0092
+cpa=0.35: sparse=0.9372 dense=-9.6682 persist=-1.8998
+cpa=0.5: sparse=0.8342 dense=-19.8466 persist=-1.8857
+cpa=1.0: sparse=-175.7004 dense=-295.0428 persist=-1.9056
+
+interior mean: sparse=0.8723 dense=-16.9926 persist=-2.0981

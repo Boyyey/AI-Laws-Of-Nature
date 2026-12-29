@@ -1,0 +1,35 @@
+{
+  "system_name": "hudson_bay_lynx_hare_1845_1935",
+  "state_names": [
+    "hare(log pelt thousands)",
+    "lynx(log pelt thousands)"
+  ],
+  "config": {
+    "source": "Rdatasets pelt.csv \u2014 Hudson Bay Company furs 1845-1935",
+    "model": "sparse map with lagged features, quadratic+exp library",
+    "validation": "expanding-window, last ~30% held out"
+  },
+  "discovered_equations": [
+    "{'hare': (np.float64(0.48922655438622975), np.float64(0.33283007397671927), np.float64(0.12992382200700958)), 'lynx': (np.float64(0.8325081516506915), np.float64(0.79795757710612), np.float64(0.3144701486427366))}"
+  ],
+  "ground_truth_equations": [
+    "Elton & Nicholson 1942 predator-prey hypothesis vs revisionist common-driver view \u2014 contested"
+  ],
+  "held_out_rmse": null,
+  "held_out_r2": 0.6608673530184606,
+  "structural_precision": 0.0,
+  "structural_recall": 0.0,
+  "structural_f1": 0.0,
+  "term_details": {},
+  "coefficient_summary": {},
+  "gp_expressions": [],
+  "map_equations": [],
+  "map_one_step_r2": null,
+  "experiment_proposals": [],
+  "notes": [
+    "CENTURY-OLD CONTROVERSY: is the 10-year cycle predator-prey or common-cause?",
+    "hare[t+1]: own-lag R2=0.489, +lynx R2=0.333, lynx-only R2=0.130",
+    "lynx[t+1]: own-lag R2=0.833, +hare R2=0.798, hare-only R2=0.314",
+    "Cross-species terms fail to improve out-of-sample prediction in BOTH directions \u2014 evidence consistent with a shared exogenous cycle (food web) rather than direct coupling. Suggestive, not conclusive: n=91, pelts are noisy proxies."
+  ]
+}

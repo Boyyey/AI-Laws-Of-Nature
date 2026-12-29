@@ -1,0 +1,113 @@
+{
+  "system_name": "van_der_pol",
+  "state_names": [
+    "x",
+    "v"
+  ],
+  "config": {
+    "system": "van_der_pol",
+    "n_trajectories": 4,
+    "n_holdout": 1,
+    "t_span": [
+      0.0,
+      20.0
+    ],
+    "n_points": 400,
+    "noise_sigma": 0.005,
+    "seed": 0,
+    "derivative_method": "savgol",
+    "savgol_window": 11,
+    "savgol_polyorder": 3,
+    "nn_hidden": 64,
+    "nn_epochs": 2000,
+    "library_degree": 3,
+    "include_trig": false,
+    "include_exp": false,
+    "sindy_alpha": 0.05,
+    "sindy_threshold": 0.1,
+    "gp_population": 120,
+    "gp_generations": 30,
+    "gp_complexity_penalty": 0.0001,
+    "n_bootstrap": 10,
+    "run_experiment_design": true,
+    "experiment_candidates": 100,
+    "output_dir": "experiments/results",
+    "run_gp": true,
+    "run_bootstrap": true
+  },
+  "discovered_equations": [
+    "0.999835*x1",
+    "-0.998613*x0 + 1.49035*x1 - 1.48834*x0*x0*x1"
+  ],
+  "ground_truth_equations": [
+    "dx/dt = v",
+    "dv/dt = 1.5*v - 1.5*x^2*v - x"
+  ],
+  "held_out_rmse": 0.010408376769587405,
+  "held_out_r2": 0.9999468425728908,
+  "structural_precision": 1.0,
+  "structural_recall": 1.0,
+  "structural_f1": 1.0,
+  "term_details": {
+    "x": {
+      "found": [
+        "x1"
+      ],
+      "expected": [
+        "x1"
+      ],
+      "missing": [],
+      "spurious": []
+    },
+    "v": {
+      "found": [
+        "x0",
+        "x0*x0*x1",
+        "x1"
+      ],
+      "expected": [
+        "x0",
+        "x0*x0*x1",
+        "x1"
+      ],
+      "missing": [],
+      "spurious": []
+    }
+  },
+  "coefficient_summary": {
+    "x::x1": {
+      "mean": 0.9999459903947686,
+      "std": 0.0004364303371746213,
+      "min": 0.9991477304555962,
+      "max": 1.000585563338016,
+      "n": 10
+    },
+    "v::x0": {
+      "mean": -0.9982088735170123,
+      "std": 0.0004937079815986278,
+      "min": -0.9989399082696242,
+      "max": -0.9973411318465221,
+      "n": 10
+    },
+    "v::x1": {
+      "mean": 1.4911809280120552,
+      "std": 0.0026618444105833516,
+      "min": 1.4870861751943256,
+      "max": 1.4967421504161582,
+      "n": 10
+    },
+    "v::x0*x0*x1": {
+      "mean": -1.4887532112414954,
+      "std": 0.0013552689373604251,
+      "min": -1.491387297768329,
+      "max": -1.4871846902340586,
+      "n": 10
+    }
+  },
+  "gp_expressions": [
+    "x1",
+    "((((-1.002*(1*x0))+(0.22*((1*x0)*x1)))+(-0.05513*((1*x1)*x1)))+(0.01846*((1*x0)*x0)))"
+  ],
+  "experiment_proposals": [],
+  "notes": []
+}

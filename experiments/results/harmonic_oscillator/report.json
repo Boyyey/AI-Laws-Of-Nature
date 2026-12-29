@@ -1,0 +1,95 @@
+{
+  "system_name": "harmonic_oscillator",
+  "state_names": [
+    "x",
+    "v"
+  ],
+  "config": {
+    "system": "harmonic_oscillator",
+    "n_trajectories": 4,
+    "n_holdout": 1,
+    "t_span": [
+      0.0,
+      20.0
+    ],
+    "n_points": 400,
+    "noise_sigma": 0.01,
+    "seed": 0,
+    "derivative_method": "neural",
+    "savgol_window": 11,
+    "savgol_polyorder": 3,
+    "nn_hidden": 64,
+    "nn_epochs": 2000,
+    "library_degree": 2,
+    "include_trig": false,
+    "include_exp": false,
+    "sindy_alpha": 0.05,
+    "sindy_threshold": 0.1,
+    "gp_population": 120,
+    "gp_generations": 30,
+    "gp_complexity_penalty": 0.0001,
+    "n_bootstrap": 10,
+    "run_experiment_design": true,
+    "experiment_candidates": 100,
+    "output_dir": "experiments/results",
+    "run_gp": true,
+    "run_bootstrap": true
+  },
+  "discovered_equations": [
+    "0.987149*x1",
+    "-1.96911*x0"
+  ],
+  "ground_truth_equations": [
+    "dx/dt = v",
+    "dv/dt = -2*x"
+  ],
+  "held_out_rmse": 0.2581947351820639,
+  "held_out_r2": 0.9468678682938529,
+  "structural_precision": 1.0,
+  "structural_recall": 1.0,
+  "structural_f1": 1.0,
+  "term_details": {
+    "x": {
+      "found": [
+        "x1"
+      ],
+      "expected": [
+        "x1"
+      ],
+      "missing": [],
+      "spurious": []
+    },
+    "v": {
+      "found": [
+        "x0"
+      ],
+      "expected": [
+        "x0"
+      ],
+      "missing": [],
+      "spurious": []
+    }
+  },
+  "coefficient_summary": {
+    "x::x1": {
+      "mean": 0.988711035995155,
+      "std": 0.0027283117818333014,
+      "min": 0.9834114879516189,
+      "max": 0.9929682976788468,
+      "n": 10
+    },
+    "v::x0": {
+      "mean": -1.9702196581820766,
+      "std": 0.00825200609644193,
+      "min": -1.9877023105903706,
+      "max": -1.9595885644793933,
+      "n": 10
+    }
+  },
+  "gp_expressions": [
+    "((0.9876*x1)+(-0.03156*((1*x0)*x1)))",
+    "((-0.03936*(x0*x1))+(-1.971*x0))"
+  ],
+  "experiment_proposals": [],
+  "notes": []
+}
